@@ -1,0 +1,206 @@
+{
+    "setupData": {
+        "title": "Galaxy Explorer",
+        "musicTrack": "spaceAmbience.mp3",
+        "startingLocation": "Spaceport",
+        "introMessage": "<center>Welcome to Galaxy Explorer!</center><br>Would you like instructions?<br>",
+        "introHelp": "GALAXY EXPLORER challenges you to explore the cosmos, uncover mysteries, and survive the unknown. Use commands to interact with your environment: GET <object>, DROP <object>, LOOK <object>, GO <direction>, INVENTORY, etc. Abbreviations such as N, S, E, W are supported.<br><br>The computer only looks at the first three letters of each word. Experiment and think creatively to succeed!<br><br><center class='bright-green'>--- GOOD LUCK! ---</center>",
+        "gameStartTimeout": "0600 Hours",
+        "gameTimeout": "2200 Hours",
+        "timeOutStatement": "Your spaceship has drifted into a black hole. Game Over!",
+        "inventoryMax": 5,
+        "inventory": [],
+        "showImages": true
+    },
+    "rooms": [
+        {
+            "name": "Spaceport",
+            "description": "A bustling hub for intergalactic travelers.",
+            "items": ["Galactic Map", "Access Card"],
+            "exits": [
+                {
+                    "direction": "North",
+                    "room": "Docking Bay"
+                },
+                {
+                    "direction": "East",
+                    "room": "Market"
+                }
+            ]
+        },
+        {
+            "name": "Docking Bay",
+            "description": "Rows of spaceships waiting for departure.",
+            "items": ["Spacesuit"],
+            "exits": [
+                {
+                    "direction": "South",
+                    "room": "Spaceport"
+                },
+                {
+                    "direction": "Up",
+                    "room": "Spaceship"
+                }
+            ]
+        },
+        {
+            "name": "Market",
+            "description": "A lively market full of alien vendors.",
+            "items": ["Energy Pack", "Translator Device"],
+            "exits": [
+                {
+                    "direction": "West",
+                    "room": "Spaceport"
+                }
+            ]
+        },
+        {
+            "name": "Spaceship",
+            "description": "Your spacecraft, equipped for long journeys.",
+            "items": ["Laser Tool", "Navigation System"],
+            "exits": [
+                {
+                    "direction": "Down",
+                    "room": "Docking Bay"
+                },
+                {
+                    "direction": "Launch",
+                    "room": "Orbit"
+                }
+            ]
+        },
+        {
+            "name": "Orbit",
+            "description": "A view of the endless cosmos from your ship.",
+            "items": [],
+            "exits": [
+                {
+                    "direction": "Dock",
+                    "room": "Spaceship"
+                },
+                {
+                    "direction": "Explore",
+                    "room": "Asteroid Field"
+                }
+            ]
+        },
+        {
+            "name": "Asteroid Field",
+            "description": "Dangerous, but full of rare resources.",
+            "items": ["Rare Mineral"],
+            "exits": [
+                {
+                    "direction": "Return",
+                    "room": "Orbit"
+                },
+                {
+                    "direction": "Navigate",
+                    "room": "Alien Ruins"
+                }
+            ]
+        },
+        {
+            "name": "Alien Ruins",
+            "description": "Ancient structures left by an advanced civilization.",
+            "items": ["Artifact"],
+            "exits": [
+                {
+                    "direction": "Leave",
+                    "room": "Asteroid Field"
+                }
+            ]
+        },
+        {
+            "name": "Ancient Vault",
+            "description": "A secret chamber hidden within the ruins, pulsating with alien energy.",
+            "items": ["Alien Core"],
+            "exits": [
+                {
+                    "direction": "Exit",
+                    "room": "Alien Ruins"
+                }
+            ]
+        }
+    ],
+    "objects": [
+        {
+            "name": "Galactic Map",
+            "description": "A map showing major space routes.",
+            "takeable": true,
+            "read": {
+                "message": "The map shows a route to an asteroid field."
+            }
+        },
+        {
+            "name": "Access Card",
+            "description": "Grants access to restricted areas.",
+            "takeable": true
+        },
+        {
+            "name": "Spacesuit",
+            "description": "Essential for spacewalks.",
+            "takeable": true
+        },
+        {
+            "name": "Energy Pack",
+            "description": "A rechargeable power source.",
+            "takeable": true
+        },
+        {
+            "name": "Translator Device",
+            "description": "Allows communication with aliens.",
+            "takeable": true
+        },
+        {
+            "name": "Laser Tool",
+            "description": "A tool for cutting through obstacles.",
+            "takeable": true
+        },
+        {
+            "name": "Navigation System",
+            "description": "Helps plot interstellar courses.",
+            "takeable": true
+        },
+        {
+            "name": "Rare Mineral",
+            "description": "A highly valuable resource.",
+            "takeable": true
+        },
+        {
+            "name": "Artifact",
+            "description": "An ancient relic with mysterious markings.",
+            "takeable": true,
+            "examine": {
+                "message": "The artifact reveals a hidden mechanism.",
+                "actions": [
+                    {
+                        "action": "addExit",
+                        "exit": {
+                            "direction": "Enter",
+                            "room": "Ancient Vault"
+                        }
+                    },
+                    {
+                        "action": "message",
+                        "message": "A doorway to a hidden vault has opened in the ruins!"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Alien Core",
+            "description": "A pulsating energy source of immense power.",
+            "takeable": true,
+            "use": {
+                "prompt": "Use the Alien Core to power the ship?",
+                "answer": "yes",
+                "message": "Your ship is now fully powered. You have saved your crew and completed the mission!",
+                "actions": [
+                    {
+                        "action": "winGame"
+                    }
+                ]
+            }
+        }
+    ]
+}

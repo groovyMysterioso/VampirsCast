@@ -1,0 +1,28 @@
+<html>
+    <head>
+        <title>4O12 Game Engine</title>
+        <link rel="stylesheet" type="text/css" href="/css/style.css" />
+    </head>
+    <body>
+        <div id="game" class="container" style="display:flex;flex-direction:column;overflow:visible;">
+            <div id="location" class="centered-image" >
+                <img id="location-image" style="display: none" src="" alt="room1" />
+            </div>
+            <div id="output"></div>
+            <div  style="white-space:nowrap">
+                <span id="command-prompt" class="bright-green hidden">What do you want to do? 
+                </span>
+                <input id="command" type="text" autocomplete="off" autofocus style="display:inline;"/>
+            </div>
+            <img id="bottom-image" src="sourceMaterial/Cropped box art.jpg" alt="room1" />
+            <audio id="music" loop preload="none">
+                <source id="musicSource" src="audio/VampireLoop1.mp3" type="audio/mpeg" />
+                Your browser does not support the audio element.
+            </audio>
+            <a href="#" id="audioControl">Mute</a>
+        </div>
+        <script src="/js/io.js"></script>
+        <!-- <script src="/js/gameScript.js" type="module"></script> -->
+        <script src="/js/gameScript.js"></script>
+    </body>
+</html>

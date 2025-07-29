@@ -1,0 +1,688 @@
+{
+        "setupData": {
+                "title": "Vampire's Castle",
+                "musicTrack": "vampireLoop1.mp3",
+                "startingLocation": "Entrance Hall",
+                "introMessage": "<center>Welcome to Vampire's Castle!</center><br>Would you like instructions?<br>",
+                "introHelp": "VAMPIRE'S CASTLE has a concealed goal.  You learn what the goal is by exploring your surrounding.  The computer will act as your eyes and hands.  It will accepts short phrases as commands *and assumes that the first word is a verb and the last work is the object. For example, READ THE SIGN.  The computer has a vocabulary of about 70 words.  Some of the more imporant words you should know before you start playing are: GET <object>, DROP <object>, LOOK <object> or just LOOK, GO <direction> or <place>, and INVENTORY (tells what you are carrying).  The computer knows the abbreviations: E, W, N, S, U and D for GO EAST, GO WEST, etc.<br><br>The computer's vocabulary is good, but limited. If you are having trouble doing something, try re-phrasing the command or you may need some object to accomplish the task.  By the way, the computer only looks at the first 3 letters of each word.<br><br><center class='bright-green'>--- GOOD LUCK! ---</center>",
+                "gameStartTimeout": "8:30 PM",
+                "gameTimeout": "12:00 AM",
+                "timeOutStatement": "It's midnight: the vampire is awake, He's at your neck. Game Over!",
+                "inventoryMax": 7,
+                "inventory": [],
+                "showImages": true
+        },
+        "rooms": [
+                {
+                        "name": "Entrance Hall",
+                        "description": "This is the entrance hall",
+                        "items": ["Timepiece", "Sign"],
+                        "exits": [
+                                {
+                                        "direction": "East",
+                                        "room": "Library"
+                                },
+                                {
+                                        "direction": "West",
+                                        "room": "The Study"
+                                }
+                        ]
+                },
+                {
+                        "name": "Library",
+                        "description": "This is a library",
+                        "items": ["Bookcase", "Parchment Scroll"],
+                        "exits": [
+                                {
+                                        "direction": "West",
+                                        "room": "Entrance Hall"
+                                },
+                                {
+                                        "direction": "East",
+                                        "room": "The armory"
+                                }
+                        ]
+                },
+                {
+                        "name": "The armory",
+                        "description": "A rather bare armory",
+                        "items": ["Axe"],
+                        "exits": [
+                                {
+                                        "direction": "West",
+                                        "room": "Library"
+                                },
+                                {
+                                        "direction": "East",
+                                        "room": "The Tower"
+                                }
+                        ]
+                },
+                {
+                        "name": "The Tower",
+                        "description": "An impressive looking tower",
+                        "items": ["Parapets", "Sledgehammer"],
+                        "exits": [
+                                {
+                                        "direction": "West",
+                                        "room": "The armory"
+                                }
+                        ]
+                },
+                {
+                        "name": "Lower Tower",
+                        "description": "The area below the tower",
+                        "items": ["Oar"],
+                        "exits": [
+                                {
+                                        "direction": "South",
+                                        "room": "The Chapel"
+                                },
+                                {
+                                        "direction": "Up",
+                                        "room": "The Tower"
+                                }
+                        ]
+                },
+                {
+                        "name": "The Chapel",
+                        "description": "A sacred place",
+                        "items": ["Holywater"],
+                        "exits": [
+                                {
+                                        "direction": "North",
+                                        "room": "Lower Tower"
+                                },
+                                {
+                                        "direction": "Up",
+                                        "room": "The armory"
+                                }
+                        ]
+                },
+                {
+                        "name": "Hidden Corridor",
+                        "description": "An unknown corridor, untouched for centuries",
+                        "items": ["Rope"],
+                        "exits": [
+                                {
+                                        "direction": "North",
+                                        "room": "Alchemist's Lab"
+                                },
+                                {
+                                        "direction": "Up",
+                                        "room": "Library"
+                                }
+                        ]
+                },
+                {
+                        "name": "Alchemist's Lab",
+                        "description": "A place of magic and mystery",
+                        "items": ["Flask Of Oil"],
+                        "exits": [
+                                {
+                                        "direction": "South",
+                                        "room": "Hidden Corridor"
+                                },
+                                {
+                                        "direction": "North",
+                                        "room": "Store Room"
+                                }
+                        ]
+                },
+                {
+                        "name": "Store Room",
+                        "description": "Nothing interesting",
+                        "items": ["Bucket", "Crate"],
+                        "exits": [
+                                {
+                                        "direction": "South",
+                                        "room": "Alchemist's Lab"
+                                },
+                                {
+                                        "direction": "Up",
+                                        "room": "The Study"
+                                }
+                        ]
+                },
+                {
+                        "name": "The Study",
+                        "description": "Looks like a good place to think",
+                        "items": [
+                                "Fire in the Fireplace",
+                                "Brick Fireplace",
+                                "Wine",
+                                "Cheddar Cheese"
+                        ],
+                        "exits": [
+                                {
+                                        "direction": "East",
+                                        "room": "Entrance Hall"
+                                }
+                        ]
+                },
+                {
+                        "name": "Fireplace",
+                        "description": "Broken firepalce",
+                        "items": ["Torch"],
+                        "exits": [
+                                {
+                                        "direction": "North",
+                                        "room": "Secret Passage"
+                                },
+                                {
+                                        "direction": "South",
+                                        "room": "The Study"
+                                },
+                                {
+                                        "direction": "West",
+                                        "room": "The Torcher Chamber"
+                                }
+                        ]
+                },
+                {
+                        "name": "Secret Passage",
+                        "description": "A way to get between rooms that people didn't want to be apparent.",
+                        "items": [],
+                        "exits": [
+                                {
+                                        "direction": "South",
+                                        "room": "Fireplace"
+                                },
+                                {
+                                        "direction": "North",
+                                        "room": "The Underground Lake Chamber"
+                                },
+                                {
+                                        "direction": "West",
+                                        "room": "The Torcher Chamber"
+                                }
+                        ]
+                },
+                {
+                        "name": "The Underground Lake Chamber",
+                        "description": "A dank chamber with a lake",
+                        "items": ["Boat"],
+
+                        "exits": [
+                                {
+                                        "direction": "South",
+                                        "room": "Secret Passage"
+                                }
+                        ]
+                },
+                {
+                        "name": "The Gallery",
+                        "description": "This room has assorted paintings",
+                        "items": ["Tapestry", "Boat", "Overhang"]
+                },
+                {
+                        "name": "The Antechamber",
+                        "description": "A hallway with a door",
+                        "items": ["Rusty Door"],
+                        "exits": [
+                                {
+                                        "direction": "South",
+                                        "room": "The Gallery"
+                                }
+                        ],
+                        "oil door": [
+                                {
+                                        "message": "You have oiled the door",
+                                        "action": "addExit",
+                                        "exit": {
+                                                "direction": "North",
+                                                "room": "The Vampire's Tomb"
+                                        }
+                                }
+                        ]
+                },
+                {
+                        "name": "The Vampire's Tomb",
+                        "description": "This is where the vampire sleeps",
+                        "items": ["Closed Coffin"],
+                        "exits": [
+                                {
+                                        "direction": "South",
+                                        "room": "The Antechamber"
+                                }
+                        ]
+                },
+                {
+                        "name": "Overhang",
+                        "description": "An overhand with a tapastry",
+                        "exits": [
+                                {
+                                        "direction": "Down",
+                                        "room": "The Gallery"
+                                }
+                        ],
+                        "items": ["Nails"]
+                },
+                {
+                        "name": "The Torcher Chamber",
+                        "description": "Unthinkable things have happened here",
+                        "items": ["Rat"],
+                        "exits": [
+                                {
+                                        "direction": "East",
+                                        "room": "Secret Passage"
+                                }
+                        ]
+                }
+        ],
+        "objects": [
+                {
+                        "name": "Sign",
+                        "description": "A sign on the wall",
+                        "takeable": false,
+                        "read": {
+                                "message": "The Vampire wakes at midnight"
+                        }
+                },
+                {
+                        "name": "Timepiece",
+                        "description": "A simple, yet functional pocket watch",
+                        "takeable": true,
+                        "read": {
+                                "message": "The time is now {time}."
+                        }
+                },
+                {
+                        "name": "Bookcase",
+                        "description": "A suspicious looking bookcase",
+                        "takeable": false,
+                        "push": {
+                                "message": "You have revealed a doorway",
+                                "actions": [
+                                        {
+                                                "action": "addExit",
+                                                "exit": {
+                                                        "direction": "down",
+                                                        "room": "Hidden Corridor"
+                                                }
+                                        },
+                                        {
+                                                "action" : "changeImage",
+                                                "imageName" : "LibraryWithOpenBookcase.png"
+                                        }
+                                ]
+                        }
+                },
+                {
+                        "name": "Parchment Scroll",
+                        "description": "A parchment scroll",
+                        "takeable": true,
+                        "read": {
+                                "message": "Not all exists are obvious"
+                        }
+                },
+                {
+                        "name": "Axe",
+                        "description": "A sharp axe",
+                        "takeable": true
+                },
+                {
+                        "name": "Parapets",
+                        "description": "Textbook parapets",
+                        "takeable": false
+                },
+                {
+                        "name": "Sledgehammer",
+                        "description": "A sledgehammer",
+                        "takeable": true
+                },
+                {
+                        "name": "Rope",
+                        "description": "A coil of rope",
+                        "takeable": true,
+                        "tie": {
+                                "prompt": "To what?",
+                                "answer": "parapets",
+                                "requiredLocation": "The Tower",
+                                "requiredItem": "Rope",
+                                "message": "You have tied the rope to the parapets",
+                                "actions": [
+                                        {
+                                                "action": "addExit",
+                                                "exit": {
+                                                        "direction": "rope",
+                                                        "room": "Lower Tower"
+                                                }
+                                        },
+                                        {
+                                                "action": "removeItem",
+                                                "item": "Rope"
+                                        }
+                                ]
+                        },
+                        "climb": {
+                                "message": "You have climbed the rope",
+                                "action": "changeLocation",
+                                "room": "The Tower"
+                        }
+                },
+                {
+                        "name": "Flask Of Oil",
+                        "description": "Oil in a flask",
+                        "takeable": true
+                },
+                {
+                        "name": "Bucket",
+                        "description": "A bucket",
+                        "takeable": true
+                },
+                {
+                        "name": "Oar",
+                        "description": "A wooden oar",
+                        "takeable": true
+                },
+                {
+                        "name": "Holywater",
+                        "description": "Water for blessing or whatever",
+                        "takeable": false,
+                        "get": {
+                                "prompt": "With what",
+                                "answer": "bucket",
+                                "requiredLocation": "The Chapel",
+                                "requiredItem": "Bucket",
+                                "message": "You have filled the bucket with Holywater",
+                                "actions": [
+                                        {
+                                                "action": "bestowItem",
+                                                "replace": "Holywater",
+                                                "item": "Holywater"
+                                        }
+                                ]
+                        },
+                        "throw": {
+                                "message": "You have revealed a doorway",
+                                "actions": [
+                                        {
+                                                "action": "addExit",
+                                                "exit": {
+                                                        "direction": "fireplace",
+                                                        "room": "Fireplace"
+                                                }
+                                        },
+                                        {
+                                                "action": "addItem",
+                                                "item": "Smoldering Ashes"
+                                        },
+                                        {
+                                                "action": "removeItem",
+                                                "item": "Bucket"
+                                        },
+                                        {
+                                                "action": "removeItem",
+                                                "item": "Holywater"
+                                        }
+                                ]
+                        }
+                },
+                {
+                        "name": "Brick Fireplace",
+                        "hit": {
+                                "prompt": "With what",
+                                "answer": "sledgehammer",
+                                "message": "You have broken the fireplace",
+                                "actions": [
+                                        {
+                                                "action": "addExit",
+                                                "direction": "fireplace",
+                                                "room": "Fireplace"
+                                        }
+                                ]
+                        }
+                },
+                {
+                        "name": "Smoldering Ashes",
+                        "description": "A pile of smoldering ashes",
+                        "takeable": false
+                },
+                {
+                        "name": "Cheddar Cheese",
+                        "description": "Some cheese that is in suprisingly good condition",
+                        "takeable": true,
+                        "throw": {
+                                "message": "The rat has taken the cheese and left a key",
+                                "actions": [
+                                        {
+                                                "action": "addItem",
+                                                "item": "Key"
+                                        },
+                                        {
+                                                "action": "removeItem",
+                                                "item": "Cheddar Cheese"
+                                        }
+                                ]
+                        }
+                },
+                {
+                        "name": "Key",
+                        "description": "A key",
+                        "takeable": true
+                },
+                {
+                        "name": "Boat",
+                        "description": "A simple rowboat",
+                        "takeable": false,
+                        "row": {
+                                "message": "You have rowed the boat",
+                                "requiredItem": "Oar",
+                                "actions": [
+                                        {
+                                                "action": "changeLocation",
+                                                "location": "The Gallery"
+                                        }
+                                ]
+                        }
+                },
+                {
+                        "name": "Tapestry",
+                        "takeable": false,
+                        "description": "A tapestry",
+                        "get": {
+                                "message": "You have revealed a doorway!",
+                                "actions": [
+                                        {
+                                                "action": "addExit",
+                                                "exit": {
+                                                        "direction": "North",
+                                                        "room": "The Antechamber"
+                                                }
+                                        },
+                                        {
+                                                "action": "removeItem",
+                                                "item": "Tapestry"
+                                        }
+                                ]
+                        }
+                },
+                {
+                        "name": "Crate",
+                        "description": "A small wooden crate",
+                        "takeable": true,
+                        "hit": {
+                                "prompt": "With what?",
+                                "answer": "axe",
+                                "message": "You have broken the crate",
+                                "actions": [
+                                        {
+                                                "action": "replaceItem",
+                                                "replace": "Crate",
+                                                "with": "Stakes"
+                                        }
+                                ]
+                        },
+                        "drop": {
+                                "requiredLocation": "The Gallery",
+                                "message": "You have dropped the crate",
+                                "actions": [
+                                        {
+                                                "action": "addExit",
+                                                "exit": {
+                                                        "direction": "Overhang",
+                                                        "room": "Overhang"
+                                                }
+                                        },
+                                        {
+                                                "action": "dropItem",
+                                                "item": "Crate"
+                                        }
+                                ]
+                        }
+                },
+                {
+                        "name": "Stakes",
+                        "description": "A handful of stakes",
+                        "takeable": true
+                },
+                {
+                        "name": "Nails",
+                        "description": "A handful of nails",
+                        "takeable": true,
+                        "get": {
+                                "message": "The tapestry is loose! You got the nails.",
+                                "actions": [
+                                        {
+                                                "action": "bestowItem",
+                                                "item": "Nails",
+                                                "location": "Gallery"
+                                        },
+                                        {
+                                                "action": "makeTakeable",
+                                                "item": "Tapestry"
+                                        }
+                                ]
+                        }
+                },
+                {
+                        "name": "Rat",
+                        "description": "A key is in it's mouth!",
+                        "takeable": false
+                },
+                {
+                        "name": "Fireplace",
+                        "description": "A fireplace",
+                        "takeable": false
+                },
+                {
+                        "name": "Bucket of Holywater",
+                        "description": "A bucket of Holywater",
+                        "takeable": true,
+                        "throw": [
+                                {
+                                        "message": "You have put out the fire",
+                                        "action": "addExit",
+                                        "direction": "fireplace",
+                                        "room": "Fireplace"
+                                },
+                                {
+                                        "action": "addItem",
+                                        "item": "Smoldering Ashes"
+                                },
+                                {
+                                        "action": "removeItem",
+                                        "item": "Bucket of Holywater"
+                                }
+                        ]
+                },
+                {
+                        "name": "Torch",
+                        "description": "A torch",
+                        "takeable": true
+                },
+                {
+                        "name": "Wine",
+                        "description": "A bottle of wine",
+                        "takeable": true
+                },
+                {
+                        "name": "The Vampire's Tomb",
+                        "description": "A tomb",
+                        "takeable": false
+                },
+                {
+                        "name": "Overhang",
+                        "takeable": false,
+                        "destroy": ["It's a little too hight"],
+                        "go": {
+                                "message": "It's a little too high."
+                        }
+                },
+                {
+                        "name": "Rusty Door",
+                        "description": "A very rusty door",
+                        "takeable": false,
+                        "open": {
+                                "message": "Too much rust... Nothing happened"
+                        },
+                        "oil": {
+                                "message": "The door squaks open",
+                                "actions": [
+                                        {
+                                                "action": "addExit",
+                                                "exit": {
+                                                        "direction": "North",
+                                                        "room": "The Vampire's Tomb"
+                                                }
+                                        },
+                                        {
+                                                "action": "replaceItem",
+                                                "replace": "Rusty Door",
+                                                "with": "Open Door"
+                                        },
+                                        {
+                                                "action": "removeItem",
+                                                "item": "Flask Of Oil"
+                                        }
+                                ]
+                        }
+                },
+                {
+                        "name": "Open Door",
+                        "description": "An open door",
+                        "takeable": false
+                },
+                {
+                        "name": "Closed Coffin",
+                        "description": "A luxurious looking coffin. It appears to be locked",
+                        "takeable": false,
+                        "open": {
+                                "message": "The coffin opens. You see the vampire.",
+                                "requiredItem": "Key",
+                                "actions": [
+                                        {
+                                                "action": "replaceItem",
+                                                "replace": "Closed Coffin",
+                                                "with": "Vampire In Coffin"
+                                        },
+                                        {
+                                                "action": "removeItem",
+                                                "item": "Key"
+                                        }
+                                ]
+                        }
+                },
+                {
+                        "name": "Vampire In Coffin",
+                        "description": "The vampire is in the coffin",
+                        "takeable": false,
+                        "kill": {
+                                "prompt": "With what?",
+                                "answer": "stakes",
+                                "message": "The vampire is dead",
+                                "actions": [
+                                        {
+                                                "message": "You have killed the vampire",
+                                                "action": "winGame"
+                                        }
+                                ],
+                                "failAction": {
+                                        "message": "The vampire has killed you",
+                                        "action": "loseGame"
+                                }
+                        }
+                }
+        ]
+}

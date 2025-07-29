@@ -1,0 +1,40 @@
+    /* Basic Reset */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    /* Full screen height */
+    html, body {
+        height: 100%;
+        font-family: monospace;
+        background-color: black;
+        color: lightgreen;
+        font-size: x-large;
+    }
+    /* Container div to split the screen */
+    .container {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+    }
+    /* Top half with a background image */
+    .top-half {
+        flex: 1;
+        background-image: url('/img/Entrance\ Hall.png'); /* Replace with your image URL */
+        background-size: cover;
+        background-position: center;
+    }
+    /* Bottom half with content overflow visible at the bottom */
+    .bottom-half {
+        flex: 1;
+        padding: 20px;
+        overflow: hidden; /* Prevent scrolling */
+        display: flex;
+        align-items: flex-end; /* Align content to the bottom */
+        position: relative;
+    }
+    /* Content aligned to the bottom of bottom-half */
+    .content {
+        width: 100%;
+    }
